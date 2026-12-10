@@ -12,9 +12,10 @@
 
 #include "cub3d.h"
 
+static void	start_mlx(t_game *g);
+
 void	parse_cub_file(t_game *g, char *filename)
 {
-	int	i;
 	int	fd;
 
 	if (!is_valid_filename(filename))
@@ -45,19 +46,25 @@ int	main(int argc, char **argv)
 	parse_cub_file(&g, argv[1]);
 	map_start = map_checker(&g);
 	load_map(&g, g.lines, map_start);
-	if (!init_player(&g))
-		error_exit(&g, "Cannot find player on a map");
-	g.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
-	if (!g.mlx)
-		error_exit(&g, mlx_strerror(mlx_errno));
-	g.img = mlx_new_image(g.mlx, WIDTH, HEIGHT);
-	if (!g.img || mlx_image_to_window(g.mlx, g.img, 0, 0) == -1)
-		return (mlx_close_window(g.mlx), EXIT_FAILURE);
+	if (init_player(&g) != 1)
+		error_exit(&g, "Map must have exactly one player");
+	check_map_border(&g);
+	start_mlx(&g);
 	mlx_loop_hook(g.mlx, frame, &g);
 	mlx_key_hook(g.mlx, on_key, &g);
 	mlx_loop(g.mlx);
-	mlx_terminate(g.mlx);
+	clear_game(&g);
 	return (EXIT_SUCCESS);
+}
+
+static void	start_mlx(t_game *g)
+{
+	g->mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
+	if (!g->mlx)
+		error_exit(g, mlx_strerror(mlx_errno));
+	g->img = mlx_new_image(g->mlx, WIDTH, HEIGHT);
+	if (!g->img || mlx_image_to_window(g->mlx, g->img, 0, 0) == -1)
+		error_exit(g, mlx_strerror(mlx_errno));
 }
 
 void	error_exit(t_game *g, const char *msg)

@@ -30,6 +30,8 @@ void	parse_line(t_game *g, char *line)
 		set_colour(g, line + 1, &g->scene.floor);
 	else if (match_id(line, "C"))
 		set_colour(g, line + 1, &g->scene.ceiling);
+	else if (*line != '\0')
+		error_exit(g, "Unknown identifier");
 }
 
 static int	match_id(const char *line, const char *id)

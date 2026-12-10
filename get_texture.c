@@ -19,7 +19,7 @@ uint32_t	get_texture_colour(mlx_texture_t *t, int x, int y)
 
 	pixel_pos = (y * t->width + x) * t->bytes_per_pixel;
 	p = &t->pixels[pixel_pos];
-	return ((p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]);
+	return (((uint32_t)p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]);
 }
 
 mlx_texture_t	*get_texture_side(t_game *g, t_ray *r)

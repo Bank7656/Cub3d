@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: thacharo <thacharo@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/18 15:51:06 by thacharo          #+#    #+#             */
+/*   Updated: 2026/09/18 15:51:06 by thacharo         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CUB3D_H
 # define CUB3D_H
 
@@ -15,17 +27,8 @@
 
 # define STDERR_FILENO 2
 
-# define FOV 60 * (M_PI / 180)
-
-# define TILE_SIZE 32
 # define WIDTH 1280
 # define HEIGHT 720
-
-
-# define RES 4
-# define NUMBER_RAYS 5 * TILE_SIZE / RES 
-
-# define RADIUS 3
 
 typedef enum e_side
 {
@@ -33,24 +36,27 @@ typedef enum e_side
 	SOUTH,
 	EAST,
 	WEST
-}   t_side;
+}	t_side;
 
-typedef struct s_vec {
-	double     x;
-	double     y;
-} t_vec;
+typedef struct s_vec
+{
+	double	x;
+	double	y;
+}	t_vec;
 
-typedef struct s_player {
-	t_vec   pos;
-	t_vec   dir;
-	t_vec   plane;
-} t_player;
+typedef struct s_player
+{
+	t_vec	pos;
+	t_vec	dir;
+	t_vec	plane;
+}	t_player;
 
-typedef struct s_scene {
-	mlx_texture_t   *texture[4];
-	uint32_t        floor;
-	uint32_t        ceiling;
-} t_scene;
+typedef struct s_scene
+{
+	mlx_texture_t	*texture[4];
+	uint32_t		floor;
+	uint32_t		ceiling;
+}	t_scene;
 
 typedef struct s_tex
 {
@@ -60,82 +66,79 @@ typedef struct s_tex
 	double	pos;
 }	t_tex;
 
-typedef struct s_ray {
-	t_vec   dir;            /* this column's ray direction     */
-	t_vec   delta_dist;     /* ray length per grid line        */
-	t_vec   side_dist;      /* ray length to next grid line    */
-	int     map_x;
-	int     map_y;
-	int     step_x;
-	int     step_y;
-	int     side;           /* 0 = vertical face, 1 = horizontal */
-	int     hit;
-	double  perp_wall_dist;
-	int     line_height;
-	int     draw_start;
-	int     draw_end;
-}   t_ray;
+/*
+** dir        : this column's ray direction
+** delta_dist : ray length per grid line
+** side_dist  : ray length to next grid line
+** side       : 0 = vertical face, 1 = horizontal
+*/
+typedef struct s_ray
+{
+	t_vec	dir;
+	t_vec	delta_dist;
+	t_vec	side_dist;
+	int		map_x;
+	int		map_y;
+	int		step_x;
+	int		step_y;
+	int		side;
+	int		hit;
+	double	perp_wall_dist;
+	int		line_height;
+	int		draw_start;
+	int		draw_end;
+}	t_ray;
 
-typedef struct s_game {
-	mlx_t       *mlx;
-	mlx_image_t *img;
+typedef struct s_game
+{
+	mlx_t		*mlx;
+	mlx_image_t	*img;
 	char		**lines;
-	char        **map;
-	int         map_width;
-	int         map_height;
-	t_player    player;
+	char		**map;
+	int			map_width;
+	int			map_height;
+	t_player	player;
 	t_scene		scene;
-} t_game;
+}	t_game;
 
+int				init_player(t_game *g);
+void			init_ray(t_game *g, t_ray *r, int x);
 
-int     init_player(t_game *g);
-void    init_ray(t_game *g, t_ray *r, int x);
+void			set_colour(t_game *g, char *line, uint32_t *scene);
 
+void			draw_background(t_game *g);
+void			draw_column(t_game *g, t_ray *r, int x);
 
-void	set_colour(t_game *g, char *line, uint32_t *scene);
+uint32_t		get_texture_colour(mlx_texture_t *t, int x, int y);
+mlx_texture_t	*get_texture_side(t_game *g, t_ray *r);
+int				get_texture_x(t_game *g, t_ray *r, mlx_texture_t *t);
 
+void			frame(void *param);
+void			handle_input(t_game *g);
+void			on_key(mlx_key_data_t key, void *param);
 
-void draw_background(t_game *g);
-// Don't forget to delete
-void draw_column(t_game *g, t_ray *r, int x);
+int				ft_isspace(int c);
+char			**dup_map(char **src);
+void			free_map(char **arr);
+int				free_arr(char **arr, int n);
 
-uint32_t    get_texture_colour(mlx_texture_t *t, int x, int y);
-mlx_texture_t   *get_texture_side(t_game *g, t_ray *r);
-int get_texture_x(t_game *g, t_ray *r, mlx_texture_t *t);
+char			**read_file(int fd);
+int				is_valid_filename(char *name);
+int				is_all_values_parse(t_game *g);
+int				check_no_blank_lines(char **lines, int idx);
+int				is_valid_map_character(char c);
+int				check_map_character(char **lines, int idx);
 
-void frame(void *param);
-void handle_input(t_game *g);
+int				map_checker(t_game *g);
+void			check_map_border(t_game *g);
+int				get_map_dimension(t_game *g, char **lines, int idx);
+void			load_map(t_game *g, char **lines, int idx);
 
-void on_key(mlx_key_data_t key, void *param);
+void			parse_line(t_game *g, char *line);
+void			set_texture(t_game *g, char *path, int side);
 
-
-int		ft_isspace(int c);
-char    **dup_map(char **src);
-void    free_map(char **arr);
-int     free_arr(char **arr, int n);
-
-
-char **read_file(int fd);
-
-int	is_valid_filename(char *name);
-int	is_all_values_parse(t_game *g);
-int	check_no_blank_lines(char **lines, int idx);
-int	is_valid_map_character(char c);
-int check_map_character(char **lines, int idx);
-
-int	map_checker(t_game *g);
-void	check_map_border(t_game *g, int map_idx);
-void	flood_fill(t_game *g, int x, int y);
-int	get_map_dimension(t_game *g, char **lines, int idx);
-void	load_map(t_game *g, char **lines, int idx);
-
-
-void	parse_line(t_game *g, char *line);
-void	set_texture(t_game *g, char *path, int side);
-
-void	clear_game(t_game *g);
-void	clear_grid(char **map);
-
-void	error_exit(t_game *g, const char *msg);
+void			clear_game(t_game *g);
+void			clear_grid(char **map);
+void			error_exit(t_game *g, const char *msg);
 
 #endif

@@ -31,7 +31,7 @@ int	init_player(t_game *g)
 		{
 			if (is_player_direction(g->map[y][x]))
 			{
-				ret = 1;
+				ret++;
 				g->player.pos.x = x + 0.5;
 				g->player.pos.y = y + 0.5;
 				set_orientation(&g->player, g->map[y][x]);

@@ -41,7 +41,7 @@ void	set_colour(t_game *g, char *line, uint32_t *scene)
 	}
 	if (*line != '\0')
 		error_exit(g, "Value have to be r,g,b format");
-	*scene = (rgb[0] << 24) | (rgb[1] << 16) | (rgb[2] << 8) | 0xFF;
+	*scene = ((uint32_t)rgb[0] << 24) | (rgb[1] << 16) | (rgb[2] << 8) | 0xFF;
 }
 
 static int	count_comma(char *line)

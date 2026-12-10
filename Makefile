@@ -1,7 +1,8 @@
-NAME = cub3d 
+NAME = cub3D
+BONUS_NAME = cub3D_bonus
 
 CC = cc
-CFLAGS := -g
+CFLAGS := -Wall -Wextra -Werror -g
 RM = rm -f
 
 # CFLAGS := -Wall -Wextra -Werror -Wunreachable-code -Ofast -O3
@@ -30,6 +31,21 @@ MANDATORY_OBJS_DIR := ./objects/
 MANDATORY_SRCS_OBJS:= ${MANDATORY_SRCS:.c=.o}
 MANDATORY_OBJS     := $(addprefix $(MANDATORY_OBJS_DIR), $(MANDATORY_SRCS_OBJS))
 
+# Bonus: mandatory files, except the ones that have a _bonus version
+BONUS_HEADERS      := cub3d_bonus.h
+BONUS_ONLY_SRCS    := main_bonus.c \
+					  frame_bonus.c \
+					  parse_map_utils_bonus.c \
+					  sprite_bonus.c \
+					  sprite_draw_bonus.c \
+					  clear_bonus.c
+BONUS_REPLACED     := main.c frame.c parse_map_utils.c
+BONUS_SRCS         := $(filter-out $(BONUS_REPLACED), $(MANDATORY_SRCS)) \
+					  $(BONUS_ONLY_SRCS)
+
+BONUS_OBJS_DIR     := ./objects_bonus/
+BONUS_OBJS         := $(addprefix $(BONUS_OBJS_DIR), $(BONUS_SRCS:.c=.o))
+
 INC_DIR = ./
 
 # Libft
@@ -54,7 +70,7 @@ endif
 
 all: $(NAME)
 
-bonus: all
+bonus: $(BONUS_NAME)
 
 $(NAME): $(MANDATORY_OBJS_DIR) $(MANDATORY_OBJS) $(LIBFT) $(MLX_LIB)
 	$(CC) $(CFLAGS) $(MANDATORY_OBJS) $(LIBFT) $(MLX_LIB) $(MLX_FLAGS) -o $(NAME)
@@ -65,6 +81,15 @@ $(MANDATORY_OBJS_DIR)%.o: %.c $(HEADERS) | $(MANDATORY_OBJS_DIR)
 $(MANDATORY_OBJS_DIR):
 	@mkdir -p $(MANDATORY_OBJS_DIR)
 
+$(BONUS_NAME): $(BONUS_OBJS) $(LIBFT) $(MLX_LIB)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT) $(MLX_LIB) $(MLX_FLAGS) -o $(BONUS_NAME)
+
+$(BONUS_OBJS_DIR)%.o: %.c $(HEADERS) $(BONUS_HEADERS) | $(BONUS_OBJS_DIR)
+	@$(CC) $(CFLAGS) $(INCLUDES) -o $@ -c $<
+
+$(BONUS_OBJS_DIR):
+	@mkdir -p $(BONUS_OBJS_DIR)
+
 $(MLX_LIB):
 	@cmake -B $(MLX_DIR)/build -S $(MLX_DIR)
 	@cmake --build $(MLX_DIR)/build -j4
@@ -73,18 +98,18 @@ $(LIBFT):
 	@$(MAKE) -C $(LIBFT_DIR)
 
 clean:
-	$(RM) -r $(MANDATORY_OBJS_DIR)
+	$(RM) -r $(MANDATORY_OBJS_DIR) $(BONUS_OBJS_DIR)
 	@$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	$(RM) -r $(MANDATORY_OBJS_DIR)
 	@$(MAKE) -C $(LIBFT_DIR) fclean
-	$(RM) -r $(NAME)
+	$(RM) -r $(NAME) $(BONUS_NAME)
 
 fclean_all: fclean
 	$(RM) -r $(MLX_DIR)/build
 
 re: fclean all
 
-.PHONY: all clean fclean fclean_all re
+.PHONY: all bonus clean fclean fclean_all re
 

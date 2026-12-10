@@ -12,6 +12,8 @@
 
 #include "cub3d.h"
 
+static int	is_open_cell(t_game *g, int x, int y);
+
 int	map_checker(t_game *g)
 {
 	int	i;
@@ -40,12 +42,23 @@ int	map_checker(t_game *g)
 	return (map_start);
 }
 
-void	check_map_border(t_game *g, int map_idx)
+void	check_map_border(t_game *g)
 {
-	flood_fill(g, (int)g->player.pos.x, (int)g->player.pos.y);
-	clear_grid(g->map);
-	g->map = NULL;
-	load_map(g, g->lines, map_idx);
+	int	x;
+	int	y;
+
+	y = 0;
+	while (y < g->map_height)
+	{
+		x = 0;
+		while (x < g->map_width)
+		{
+			if (is_open_cell(g, x, y))
+				error_exit(g, "Map is not enclosed with the wall");
+			x++;
+		}
+		y++;
+	}
 }
 
 int	get_map_dimension(t_game *g, char **lines, int idx)
@@ -94,17 +107,16 @@ void	load_map(t_game *g, char **lines, int idx)
 	g->map[i] = NULL;
 }
 
-void	flood_fill(t_game *g, int x, int y)
+/* a floor tile is open if it is on the edge of the map or touches a space */
+static int	is_open_cell(t_game *g, int x, int y)
 {
-	if (x < 0 || y < 0 || x >= g->map_width || y >= g->map_height)
-		error_exit(g, "Map is not enclosed with the wall");
-	if (g->map[y][x] == ' ')
-		error_exit(g, "Map is not enclosed with the wall");
-	if (g->map[y][x] == '1' || g->map[y][x] == 'v')
-		return ;
-	g->map[y][x] = 'v';
-	flood_fill(g, x + 1, y);
-	flood_fill(g, x - 1, y);
-	flood_fill(g, x, y + 1);
-	flood_fill(g, x, y - 1);
+	if (g->map[y][x] == '1' || g->map[y][x] == ' ')
+		return (0);
+	if (x == 0 || y == 0 || x == g->map_width - 1 || y == g->map_height - 1)
+		return (1);
+	if (g->map[y][x - 1] == ' ' || g->map[y][x + 1] == ' ')
+		return (1);
+	if (g->map[y - 1][x] == ' ' || g->map[y + 1][x] == ' ')
+		return (1);
+	return (0);
 }
