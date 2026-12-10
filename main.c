@@ -6,7 +6,7 @@
 /*   By: thacharo <thacharo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/29 18:39:21 by thacharo          #+#    #+#             */
-/*   Updated: 2026/09/18 15:49:28 by thacharo         ###   ########.fr       */
+/*   Updated: 2026/12/11 01:09:07 by thacharo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	main(int argc, char **argv)
 
 	if (argc != 2)
 	{
-		printf("Usage: ./cub3d filename.cub\n");
+		printf("Usage: ./cub3D filename.cub\n");
 		return (EXIT_FAILURE);
 	}
 	ft_bzero(&g, sizeof(t_game));
