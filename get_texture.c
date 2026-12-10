@@ -48,7 +48,7 @@ int	get_texture_x(t_game *g, t_ray *r, mlx_texture_t *t)
 	texture_x = (int)(wall_x * t->width);
 	if (texture_x >= (int)t->width)
 		texture_x = t->width - 1;
-	if ((r->side == 0 && r->dir.x > 0) || (r->side == 1 && r->dir.y < 0))
+	if ((r->side == 0 && r->dir.x < 0) || (r->side == 1 && r->dir.y > 0))
 		texture_x = t->width - texture_x - 1;
 	return (texture_x);
 }
