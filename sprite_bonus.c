@@ -27,6 +27,9 @@ void	init_sprites(t_bonus *b)
 	if (!b->sprite_texture)
 		error_exit_bonus(b, mlx_strerror(mlx_errno));
 	set_sprites_pos(b);
+	b->tmp = malloc(sizeof(t_sprite) * b->sprite_amount);
+	if (!b->tmp)
+		error_exit_bonus(b, "Cannot Malloc");
 }
 
 static int	count_sprites(t_game *g)
@@ -91,30 +94,5 @@ void	refresh_sprites(t_bonus *b)
 		s->rel.y = s->pos.y - p->pos.y;
 		s->forward = s->rel.x * p->dir.x + s->rel.y * p->dir.y;
 		i++;
-	}
-}
-
-/* farthest first, so that near sprites are painted over far ones */
-void	sort_sprites(t_bonus *b)
-{
-	t_sprite	tmp;
-	int			i;
-	int			end;
-
-	end = b->sprite_amount - 1;
-	while (end > 0)
-	{
-		i = 0;
-		while (i < end)
-		{
-			if (b->sprites[i].forward < b->sprites[i + 1].forward)
-			{
-				tmp = b->sprites[i];
-				b->sprites[i] = b->sprites[i + 1];
-				b->sprites[i + 1] = tmp;
-			}
-			i++;
-		}
-		end--;
 	}
 }

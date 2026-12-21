@@ -34,7 +34,10 @@ typedef struct s_sprite
 	int		start_y;
 }	t_sprite;
 
-/* wall_dist keeps the wall depth of each column, so walls can hide sprites */
+/*
+** wall_dist keeps the wall depth of each column, so walls can hide sprites
+** tmp is the scratch array merge_sort needs (same size as sprites)
+*/
 typedef struct s_bonus
 {
 	t_game			game;
@@ -42,12 +45,13 @@ typedef struct s_bonus
 	int				sprite_amount;
 	mlx_texture_t	*sprite_texture;
 	double			wall_dist[WIDTH];
+	t_sprite		*tmp;
 }	t_bonus;
 
 void	init_sprites(t_bonus *b);
 void	refresh_sprites(t_bonus *b);
-void	sort_sprites(t_bonus *b);
 void	draw_sprites(t_bonus *b);
+void	merge_sort(t_sprite *sprites, int start, int end, t_sprite *tmp);
 
 void	clear_bonus(t_bonus *b);
 void	error_exit_bonus(t_bonus *b, const char *msg);

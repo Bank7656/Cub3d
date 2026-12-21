@@ -38,7 +38,8 @@ BONUS_ONLY_SRCS    := main_bonus.c \
 					  parse_map_utils_bonus.c \
 					  sprite_bonus.c \
 					  sprite_draw_bonus.c \
-					  clear_bonus.c
+					  clear_bonus.c \
+					  merge_sort_bonus.c
 BONUS_REPLACED     := main.c frame.c parse_map_utils.c
 BONUS_SRCS         := $(filter-out $(BONUS_REPLACED), $(MANDATORY_SRCS)) \
 					  $(BONUS_ONLY_SRCS)

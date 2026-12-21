@@ -30,7 +30,7 @@ void	frame(void *param)
 		x++;
 	}
 	refresh_sprites(b);
-	sort_sprites(b);
+	merge_sort(b->sprites, 0, b->sprite_amount, b->tmp);
 	draw_sprites(b);
 }
 

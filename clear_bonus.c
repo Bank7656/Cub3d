@@ -21,6 +21,8 @@ void	clear_bonus(t_bonus *b)
 	}
 	free(b->sprites);
 	b->sprites = NULL;
+	free(b->tmp);
+	b->tmp = NULL;
 	b->sprite_amount = 0;
 }
 

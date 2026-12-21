@@ -6,7 +6,7 @@
 /*   By: thacharo <thacharo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/29 18:42:38 by thacharo          #+#    #+#             */
-/*   Updated: 2026/09/18 15:22:26 by thacharo         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:34:28 by thacharo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,10 +67,10 @@ static void	set_wall_bounds(t_ray *r)
 	if (r->perp_wall_dist < 0.0001)
 		r->perp_wall_dist = 0.0001;
 	r->line_height = (int)(HEIGHT / r->perp_wall_dist);
-	r->draw_start = -r->line_height / 2 + HEIGHT / 2;
+	r->draw_start = (HEIGHT / 2) - (r->line_height / 2);
 	if (r->draw_start < 0)
 		r->draw_start = 0;
-	r->draw_end = r->line_height / 2 + HEIGHT / 2;
+	r->draw_end = (HEIGHT / 2) + (r->line_height / 2);
 	if (r->draw_end >= HEIGHT)
 		r->draw_end = HEIGHT - 1;
 }
