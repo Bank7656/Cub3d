@@ -6,7 +6,7 @@
 /*   By: thacharo <thacharo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/29 18:42:38 by thacharo          #+#    #+#             */
-/*   Updated: 2026/12/23 19:16:20 by thacharo         ###   ########.fr       */
+/*   Updated: 2026/12/23 22:26:29 by thacharo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,7 @@ void	draw_column(t_game *g, t_ray *r, int x)
 			tex.y = texture->height - 1;
 		tex.pos += tex.step;
 		colour = get_texture_colour(texture, tex.x, tex.y);
-		if ((colour & 0xFF) != 0)
-			mlx_put_pixel(g->img, x, y, colour);
+		mlx_put_pixel(g->img, x, y, colour);
 		y++;
 	}
 }
