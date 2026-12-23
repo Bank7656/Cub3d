@@ -125,6 +125,7 @@ void			on_key(mlx_key_data_t key, void *param);
 
 int				ft_isspace(int c);
 int				free_arr(char **arr, int n);
+int				is_wall(t_game *g, int x, int y);
 
 char			**read_file(int fd);
 int				is_valid_filename(char *name);
