@@ -12,10 +12,15 @@
 
 #include "cub3d.h"
 
+/* only check the file name after the last '/', so "maps/.cub" is refused */
 int	is_valid_filename(char *name)
 {
-	int	len;
+	char	*base;
+	int		len;
 
+	base = ft_strrchr(name, '/');
+	if (base)
+		name = base + 1;
 	len = ft_strlen(name);
 	if (len <= 4 || ft_strncmp(name + len - 4, ".cub", 4) != 0)
 		return (0);
