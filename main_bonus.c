@@ -22,7 +22,7 @@ int	main(int argc, char **argv)
 
 	if (argc != 2)
 	{
-		printf("Usage: ./cub3d_bonus filename.cub\n");
+		printf("Usage: ./cub3D_bonus filename.cub\n");
 		return (EXIT_FAILURE);
 	}
 	ft_bzero(&b, sizeof(t_bonus));
