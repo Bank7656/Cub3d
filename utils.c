@@ -29,41 +29,6 @@ int	ft_isspace(int c)
 	return (0);
 }
 
-char	**dup_map(char **src)
-{
-	int		i;
-	char	**dst;
-
-	i = 0;
-	while (src[i])
-		i++;
-	dst = ft_calloc(i + 1, sizeof(char *));
-	if (!dst)
-		return (NULL);
-	i = 0;
-	while (src[i])
-	{
-		dst[i] = ft_strdup(src[i]);
-		if (!dst[i])
-			return (free_map(dst), NULL);
-		i++;
-	}
-	return (dst);
-}
-
-void	free_map(char **arr)
-{
-	int	i;
-
-	i = 0;
-	while (arr[i])
-	{
-		free(arr);
-		i++;
-	}
-	free(arr);
-}
-
 int	free_arr(char **arr, int n)
 {
 	int	i;
@@ -75,5 +40,15 @@ int	free_arr(char **arr, int n)
 		i++;
 	}
 	free(arr);
+	return (0);
+}
+
+/* outside the map counts as a wall, so a ray never reads outside g->map */
+int	is_wall(t_game *g, int x, int y)
+{
+	if (x < 0 || y < 0 || x >= g->map_width || y >= g->map_height)
+		return (1);
+	if (g->map[y][x] == '1')
+		return (1);
 	return (0);
 }

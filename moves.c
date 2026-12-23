@@ -12,7 +12,7 @@
 
 #include "cub3d.h"
 
-static void		try_move(t_game *g, double dx, double dy);
+static void		try_move(t_game *g, int forward, int side, double speed);
 static double	margin(double d, double m);
 static int		is_walkable(t_game *g, double x, double y);
 static void		rotate(t_player *p, double angle);
@@ -20,22 +20,29 @@ static void		rotate(t_player *p, double angle);
 void	handle_input(t_game *g)
 {
 	double	speed;
-	double	rot;
+	double	dt;
+	int		forward;
+	int		side;
 
-	speed = 3 * g->mlx->delta_time;
-	rot = 2 * g->mlx->delta_time;
+	forward = 0;
+	side = 0;
+	dt = g->mlx->delta_time;
+	if (dt > MAX_DELTA_TIME)
+		dt = MAX_DELTA_TIME;
+	speed = 3 * dt;
 	if (mlx_is_key_down(g->mlx, MLX_KEY_W))
-		try_move(g, g->player.dir.x * speed, g->player.dir.y * speed);
+		forward += 1;
 	if (mlx_is_key_down(g->mlx, MLX_KEY_S))
-		try_move(g, -g->player.dir.x * speed, -g->player.dir.y * speed);
+		forward -= 1;
 	if (mlx_is_key_down(g->mlx, MLX_KEY_A))
-		try_move(g, -g->player.plane.x * speed, -g->player.plane.y * speed);
+		side -= 1;
 	if (mlx_is_key_down(g->mlx, MLX_KEY_D))
-		try_move(g, g->player.plane.x * speed, g->player.plane.y * speed);
+		side += 1;
+	try_move(g, forward, side, speed);
 	if (mlx_is_key_down(g->mlx, MLX_KEY_LEFT))
-		rotate(&g->player, -rot);
+		rotate(&g->player, -2 * dt);
 	if (mlx_is_key_down(g->mlx, MLX_KEY_RIGHT))
-		rotate(&g->player, rot);
+		rotate(&g->player, 2 * dt);
 }
 
 static void	rotate(t_player *p, double angle)
@@ -51,10 +58,21 @@ static void	rotate(t_player *p, double angle)
 	p->plane.y = old_plane_x * sin(angle) + p->plane.y * cos(angle);
 }
 
-static void	try_move(t_game *g, double dx, double dy)
+/*
+** add all pressed keys into one step, then check the walls once per axis
+** right of the player is (-dir.y, dir.x): same way as the plane, but length 1
+** a diagonal step is divided by sqrt(2), so it is not faster than a straight one
+*/
+static void	try_move(t_game *g, int forward, int side, double speed)
 {
 	t_vec	*pos;
+	double	dx;
+	double	dy;
 
+	if (forward != 0 && side != 0)
+		speed = speed / sqrt(2.0);
+	dx = (g->player.dir.x * forward - g->player.dir.y * side) * speed;
+	dy = (g->player.dir.y * forward + g->player.dir.x * side) * speed;
 	pos = &g->player.pos;
 	if (is_walkable(g, pos->x + dx + margin(dx, 0.2), pos->y))
 		pos->x += dx;
@@ -64,11 +82,14 @@ static void	try_move(t_game *g, double dx, double dy)
 
 static int	is_walkable(t_game *g, double x, double y)
 {
+	char	c;
+
 	if (x < 0 || y < 0 || x >= g->map_width || y >= g->map_height)
 		return (0);
-	if (g->map[(int)y][(int)x] != '1')
-		return (1);
-	return (0);
+	c = g->map[(int)y][(int)x];
+	if (c == '1' || c == ' ')
+		return (0);
+	return (1);
 }
 
 static double	margin(double d, double m)

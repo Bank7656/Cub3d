@@ -2,7 +2,7 @@ NAME = cub3D
 BONUS_NAME = cub3D_bonus
 
 CC = cc
-CFLAGS := -Wall -Wextra -Werror -g
+CFLAGS := -Wall -Wextra -Werror -O2 -g
 RM = rm -f
 
 # CFLAGS := -Wall -Wextra -Werror -Wunreachable-code -Ofast -O3
@@ -10,7 +10,7 @@ MLX_DIR = MLX42
 MLX_LIB = $(MLX_DIR)/build/libmlx42.a
 MLX_INC = -I$(MLX_DIR)/include
 
-HEADERS := cub3d.h
+HEADERS := cub3d.h libft/libft.h
 MANDATORY_SRCS     := main.c \
 					  open_file.c \
 					  colour.c \
