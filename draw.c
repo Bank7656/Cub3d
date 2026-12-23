@@ -6,7 +6,7 @@
 /*   By: thacharo <thacharo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/29 18:42:38 by thacharo          #+#    #+#             */
-/*   Updated: 2026/12/21 16:34:28 by thacharo         ###   ########.fr       */
+/*   Updated: 2026/12/23 19:16:20 by thacharo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ void	draw_column(t_game *g, t_ray *r, int x)
 	int				y;
 	t_tex			tex;
 	mlx_texture_t	*texture;
+	uint32_t		colour;
 
 	set_wall_bounds(r);
 	texture = get_texture_side(g, r);
@@ -53,7 +54,9 @@ void	draw_column(t_game *g, t_ray *r, int x)
 		if (tex.y >= (int)texture->height)
 			tex.y = texture->height - 1;
 		tex.pos += tex.step;
-		mlx_put_pixel(g->img, x, y, get_texture_colour(texture, tex.x, tex.y));
+		colour = get_texture_colour(texture, tex.x, tex.y);
+		if ((colour & 0xFF) != 0)
+			mlx_put_pixel(g->img, x, y, colour);
 		y++;
 	}
 }
