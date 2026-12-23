@@ -20,7 +20,6 @@
 # define SPRITE_FLOOR 0.6
 # define SPRITE_MIN_DIST 0.05
 # define CAMERA_HEIGHT 0.5
-# define PLANE_LEN 0.66
 
 /* rel = position relative to the player, forward = depth along player dir */
 typedef struct s_sprite

@@ -114,6 +114,6 @@ static void	set_orientation(t_player *p, char c)
 		p->dir.x = -1;
 		p->dir.y = 0;
 	}
-	p->plane.x = -1 * (p->dir.y * 0.66);
-	p->plane.y = p->dir.x * 0.66;
+	p->plane.x = -1 * (p->dir.y * PLANE_LEN);
+	p->plane.y = p->dir.x * PLANE_LEN;
 }

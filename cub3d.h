@@ -30,6 +30,12 @@
 # define WIDTH 1280
 # define HEIGHT 720
 
+/* longest frame time used for one move, so a step stays far below one tile */
+# define MAX_DELTA_TIME 0.05
+
+/* length of the camera plane: 0.66 gives a field of view of about 66 degrees */
+# define PLANE_LEN 0.66
+
 typedef enum e_side
 {
 	NORTH,
@@ -118,8 +124,6 @@ void			handle_input(t_game *g);
 void			on_key(mlx_key_data_t key, void *param);
 
 int				ft_isspace(int c);
-char			**dup_map(char **src);
-void			free_map(char **arr);
 int				free_arr(char **arr, int n);
 
 char			**read_file(int fd);
